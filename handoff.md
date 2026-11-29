@@ -1,6 +1,6 @@
 # Handoff - Smart Garden Controller & Datalogger (phần của Chiến)
 
-Cập nhật: 2026-11-29. MCU STM32F407VET6, CMake, LL (riêng RTC và SPI2 là HAL), VS Code. Project chưa dùng git.
+Cập nhật: 2026-11-29. MCU STM32F407VET6, CMake, LL (riêng RTC và SPI2 là HAL), VS Code. Dùng git, nhánh `chien`.
 
 **Project đang làm việc: `lthtn_gen`** (CubeMX generate từ `lthtn.ioc` ngày 2026-11-29, đã ghép code từ project cũ `C-make_lthtn/lthtn`). Kết quả "trên mạch thật" ở bảng dưới là của **project cũ**; bản build từ `lthtn_gen` **chưa nạp lên mạch**.
 
@@ -18,7 +18,8 @@ Cập nhật: 2026-11-29. MCU STM32F407VET6, CMake, LL (riêng RTC và SPI2 là 
 | FreeRTOS + Task_Sensors | Chưa làm (đã hoãn) |
 | Mô phỏng Proteus 8.17 | Chưa làm (đã hoãn) |
 | Chuyển sang `lthtn_gen` | Build Debug được, 6 bộ test trên máy tính đạt (2026-11-29). **Chưa thử trên mạch** |
-| LCD, giao diện, RTC (phần chung nhóm) | Đã tách lớp, build được ở `APP_TEST 4` (2026-11-29). **Chưa thử trên mạch**. Chưa có điều khiển tự động |
+| LCD, giao diện, RTC (phần chung nhóm) | Đã tách lớp, build được ở `APP_TEST 4` (2026-11-29). **Chưa thử trên mạch** |
+| Scheduler, điều khiển tự động, lệnh UART | Có ở `APP_TEST 4`; build được, `test_garden` đạt (2026-11-29). **Chưa thử trên mạch** |
 | Cảm ứng | Mới cấu hình chân |
 
 **Firmware trên mạch:** lần nạp gần nhất được ghi nhận là bản nhấp nháy relay (`APP_TEST 3`, `build/lthtn_blink.elf` của project cũ), nạp và verify ngày 2026-11-29. Chưa ghi nhận kết quả quan sát relay.
@@ -30,7 +31,7 @@ Cập nhật: 2026-11-29. MCU STM32F407VET6, CMake, LL (riêng RTC và SPI2 là 
 - Thêm file `.c` mới: khai báo trong `CMakeLists.txt` ở thư mục gốc.
 - RTC giữ giờ đã cài: `Check_RTC_BKUP` (`main.c`) bỏ qua việc đặt giờ khi `RTC_BKP_DR0` = `0x32F2`. Chỉ có giá trị này sau khi chỉnh giờ trên màn hình. Chưa thử trên mạch.
 - **Thạch anh 32.768 kHz (Y2) chưa từng được thử.** `SystemClock_Config` chờ LSE vô hạn, nên LSE không chạy thì mạch treo khi khởi động.
-- RTC và SPI2 dùng HAL (giữ HAL, chốt 2026-11-29). HAL làm SysTick ngắt mỗi 1 ms.
+- RTC và SPI2 dùng HAL (giữ HAL, chốt 2026-11-29). SysTick ngắt mỗi 1 ms, dùng chung cho `HAL_IncTick` và scheduler.
 - UP / DOWN / SET / NEXT đang bật pull-up nội (mạch đã có trở 10k); PA9 không còn pull-up.
 - `.vscode/` đã có `c_cpp_properties.json` và `settings.json`; so với project cũ còn thiếu `launch.json`.
 
@@ -49,11 +50,33 @@ Cập nhật: 2026-11-29. MCU STM32F407VET6, CMake, LL (riêng RTC và SPI2 là 
 
 - Đã so code cũ (bản đã đổi macro) với code mới trên máy tính, phần cứng giả, 6 chuỗi ngẫu nhiên x 60000 lần quét: thao tác GPIO, SPI, delay, RTC và trạng thái menu giống nhau. Không gồm `app_garden.c`.
 - `app_garden.c` đọc cảm biến qua BSP. Quy tắc "DHT11 lỗi 3 lần liên tiếp thì báo hỏng" viết theo chú thích cũ vì không có `sensors.c`; nhiệt độ lấy phần nguyên.
-- **Chưa có:** `control.c` (bật tắt relay tự động; màn hình luôn hiện relay tắt). Theo `Docs/Task.md`, điều khiển tự động là phần của Tài.
-- `uart_log.c/.h` đã xóa. Thay bằng `app_log.c`: UP gửi `#START:`/`#STOP:` kèm ngày giờ RTC; khi RUN gửi dòng `DATA` mỗi 2 giây. `uart_logger.py` bỏ qua dòng `#` (không ghi vào CSV).
+- Điều khiển relay tự động nằm trong `app_garden.c` (mục Scheduler bên dưới). Theo `Docs/Task.md`, phần này của Tài.
+- `uart_log.c/.h` đã xóa. Thay bằng `app_log.c`: UP gửi `#START:`/`#STOP:` kèm ngày giờ RTC; khi RUN gửi dòng `DATA` mỗi 5 giây. `uart_logger.py` bỏ qua dòng `#` (không ghi vào CSV).
 - Lỗi có sẵn trong logic, giữ nguyên: chỉnh đồng hồ cho phép ngày không tồn tại (31/02); thứ luôn là thứ Hai.
 - LCD: reset đi theo NRST (J1 chân 4); đèn nền nối +3.3V (J1 chân 8), không điều khiển được.
 - Bản trước khi tách: `../lthtn_gen_backup_20261129/`.
+
+### Scheduler, điều khiển tự động, lệnh UART (2026-11-29)
+
+Lưu đồ tham chiếu: `Docs/Smart_Garden_Sequential_Scheduler_v9 (2).drawio`.
+
+- `MiddleWare/Scheduler/`: bảng `g_psSchedulerTable` trong `app_garden.c`, 1 tick = 1 ms. `SysTick_Handler` gọi `SchedulerSysTickIntHandler()`; `SchedulerPortSysTickStart` nằm trong `bsp.c` (giữ 1000 Hz vì HAL dùng chung).
+
+| Task | Chu kỳ | Việc |
+|---|---|---|
+| `button_task` | 10 ms | Phím, menu; chuyển RUN sang STOP thì tắt cả 3 relay |
+| `sensor_task` | 2 s | Đọc HW-390, LM393, DHT11 |
+| `pump_task` | 1 s | RUN: bật khi đất < ngưỡng; tắt khi đủ ẩm hoặc hết "thời gian tưới", rồi nghỉ 60 s |
+| `fan_task` | 5 s | RUN: bật khi DHT11 không báo lỗi và nhiệt độ (phần nguyên) > ngưỡng |
+| `light_task` | 5 s | RUN: bật khi giờ RTC trong [6h, 18h) và LM393 báo tối |
+| `cmd_task` | 50 ms | Lệnh UART (`app_cmd.c`) |
+| `log_task` | 5 s | RUN: gửi dòng `DATA` |
+| `lcd_task` | 500 ms | Vẽ màn hình |
+
+- Lệnh UART (115200, kết thúc bằng Enter): `help`, `get`, `set soil 10..90`, `set fan 15..45`, `set water 1..120`, `pump|fan|light on|off`. Trả lời bắt đầu bằng `#`.
+- Điều khiển tay chỉ khi STOP; bơm bật tay tự tắt sau "thời gian tưới", quạt và đèn giữ nguyên. `set` bị từ chối khi đang mở menu cài đặt.
+- Chưa có vùng trễ quanh ngưỡng cho bơm và quạt.
+- Lưu đồ còn lệch với code: điều kiện đèn, giới hạn và thời gian nghỉ của bơm, menu không chặn, phím UP/NEXT ở màn hình chính, `sensor_task`, các trường log, điều khiển tay chỉ khi STOP. Một mũi tên "Nhấn SET?" (thông số 2) chưa gắn vào RETURN.
 
 ### DHT11 (2026-11-28)
 
@@ -78,14 +101,15 @@ Cập nhật: 2026-11-29. MCU STM32F407VET6, CMake, LL (riêng RTC và SPI2 là 
 ## 2. Việc làm tiếp
 
 1. Nạp bản `lthtn_gen` (`APP_TEST 0`), kiểm tra bằng `tools/swd_log.py`; sau đó thử lại relay, phím, UART.
-2. Nạp bản `APP_TEST 4`: thử màn hình (hướng hiển thị: lật thì đổi `0x36` trong `ili9341.c`), menu, độ trễ phím, chỉnh giờ rồi reset.
+2. Nạp bản `APP_TEST 4` (**tháo bơm** vì HW-390 chưa đạt): thử màn hình (hướng hiển thị: lật thì đổi `0x36` trong `ili9341.c`), menu, độ trễ phím, chỉnh giờ rồi reset; thử relay tự động và lệnh UART bằng terminal serial (tắt `uart_logger.py` trong lúc đó). Che LM393 khỏi ánh đèn, nếu không đèn có thể bật tắt luân phiên.
 3. HW-390: làm các bước còn lại ở mục HW-390. Khi tín hiệu đã đổi theo khô/ướt thì hiệu chuẩn `dry_mv` trong `Src/BSP/bsp.c`.
 4. Báo nhóm/thầy việc dùng DHT11 thay DS18B20; kiểm tra Proteus 8.17 mô phỏng được DHT11.
 5. Bấm thử relay (cần build và nạp bản `APP_TEST 2`).
 6. Còn thử: rút DHT11 xem có báo lỗi (`Docs/plan_test-debug.md` bước 7); ghi log UART chạy dài.
 7. FreeRTOS + Task_Sensors, thay các vòng chờ `delay_us`.
 8. Proteus.
-9. Xin Tài phần điều khiển tự động rồi ghép vào `app_garden.c`.
+9. Báo Tài: điều khiển tự động đã viết trong `app_garden.c`, thống nhất bản giữ lại.
+10. Sửa lưu đồ cho khớp code (mục Scheduler).
 
 ## 3. Lệnh
 
@@ -118,7 +142,7 @@ python3 tools/swd_log.py 30
 
 Đọc thanh ghi khi chip đang chạy (không reset): thêm `-c port=SWD mode=HOTPLUG -r32 <địa chỉ> <số byte>`. Đừng dùng `-coreReg` khi muốn chip tiếp tục chạy: lệnh này làm chip dừng (reset bằng `-rst`).
 
-Test trên máy tính: `python3 Tests/test_uart_logger.py`; `python3 Tests/test_swd_log.py`; bốn file `test_console.c`, `test_drivers.c`, `test_relay_buttons.c`, `test_garden.c` có lệnh `gcc` ở đầu file. Cả sáu bộ test đạt ngày 2026-11-29 trên `lthtn_gen`.
+Test trên máy tính: `python3 Tests/test_uart_logger.py`; `python3 Tests/test_swd_log.py`; bốn file `test_console.c`, `test_drivers.c`, `test_relay_buttons.c`, `test_garden.c` có lệnh `gcc` ở đầu file. Cả sáu bộ test đạt ngày 2026-11-29 trên `lthtn_gen` (chạy lại sau khi thêm scheduler).
 
 ## 4. Chế độ chạy (`APP_TEST` trong `Src/App/app_main.c`)
 
@@ -128,7 +152,7 @@ Test trên máy tính: `python3 Tests/test_uart_logger.py`; `python3 Tests/test_
 | `1` | Test qua console (`app_test.c`) |
 | `2` | UP = bơm, DOWN = quạt, SET = đèn, NEXT = cả 3, reset = tắt hết |
 | `3` | Cả 3 relay bật 1 giây, tắt 1 giây, lặp lại |
-| `4` | Giao diện LCD, menu 4 phím (`app_garden.c`). UART: `#START`/`#STOP`, và `DATA` khi RUN |
+| `4` (mặc định) | Giao diện LCD, menu 4 phím, điều khiển tự động, lệnh UART (`app_garden.c`). UART: `#START`/`#STOP`, và `DATA` khi RUN |
 
 ## 5. Chân (theo schematic)
 
@@ -156,11 +180,11 @@ Nguồn đúng: `Docs/SmartGardenController_Datalogger.pdf` sheet 3; bảng tóm
 - Tải nối vào chân 2 (COM) và chân 3 (NO) của J6 / J10 / J12.
 - Cấp nguồn ngoài thì rút dây 3V3 của ST-Link.
 - Các bước test trên mạch chi tiết: `Docs/plan_test-debug.md` (phần lớn các bước cần đặt `APP_TEST 1`).
-- Không lọc: độ ẩm đất (`HW390_AVG_N` = 1) và ánh sáng (`LM393_STABLE_N` = 1) đổi trong khoảng 2 giây nhưng dễ nhấp nháy; thêm trễ ngưỡng trước khi dùng để điều khiển relay.
+- Không lọc: độ ẩm đất (`HW390_AVG_N` = 1) và ánh sáng (`LM393_STABLE_N` = 1) đổi trong khoảng 2 giây nhưng dễ nhấp nháy; relay tự động đang dùng trực tiếp các giá trị này, chưa có trễ ngưỡng.
 - Đọc DHT11 tắt ngắt khoảng 5 ms (`dht11.c`).
 - ST-Link thỉnh thoảng mất kết nối (`No debug probe detected`, `Unable to get core ID`): cắm lại USB, kiểm tra dây SWD.
 - Báo Hào: chân 4 phím như bảng trên.
 
 ## 7. Cấu trúc code
 
-`Src/App` → `Src/BSP` (`board.h` là bản đồ chân) → `Src/Driver/Devices` (linh kiện ngoài chip) và `Src/Driver/Components` (ngoại vi trong chip, phần STM32 nằm trong `stm32/`; header portable nằm ngoài). `Src/MiddleWare`: console, atomic, ring buffer, gfx, button. App chỉ gọi phần cứng qua `bsp.h`, `bsp_ui.h`. `tools/`: script chạy trên laptop.
+`Src/App` → `Src/BSP` (`board.h` là bản đồ chân) → `Src/Driver/Devices` (linh kiện ngoài chip) và `Src/Driver/Components` (ngoại vi trong chip, phần STM32 nằm trong `stm32/`; header portable nằm ngoài). `Src/MiddleWare`: console, atomic, ring buffer, gfx, button, scheduler. App chỉ gọi phần cứng qua `bsp.h`, `bsp_ui.h`. `tools/`: script chạy trên laptop.

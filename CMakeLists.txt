@@ -68,7 +68,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
   Src/MiddleWare/Gfx/gfx.c
   Src/MiddleWare/Button/button.c
   Src/BSP/bsp_ui.c
+  Src/MiddleWare/Scheduler/scheduler.c
   Src/App/app_garden.c
+  Src/App/app_cmd.c
   Src/App/app_menu.c
   Src/App/app_display.c
 )
@@ -76,7 +78,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
-  Src/App Src/BSP Src/Driver/Devices Src/Driver/Components/adc Src/Driver/Components/adc/stm32 Src/Driver/Components/delay Src/Driver/Components/dio Src/Driver/Components/uart Src/MiddleWare/Common Src/MiddleWare/Common/ports/stm32f4xx Src/MiddleWare/Console Src/MiddleWare/container Src/MiddleWare/Gfx Src/MiddleWare/Button Src/Driver/Components/rtc Src/Driver/Components/rtc/stm32 Src/Driver/Components/spi
+  Src/App Src/BSP Src/Driver/Devices Src/Driver/Components/adc Src/Driver/Components/adc/stm32 Src/Driver/Components/delay Src/Driver/Components/dio Src/Driver/Components/uart Src/MiddleWare/Common Src/MiddleWare/Common/ports/stm32f4xx Src/MiddleWare/Console Src/MiddleWare/container Src/MiddleWare/Gfx Src/MiddleWare/Button Src/MiddleWare/Scheduler Src/Driver/Components/rtc Src/Driver/Components/rtc/stm32 Src/Driver/Components/spi
 )
 
 # Add project symbols (macros)

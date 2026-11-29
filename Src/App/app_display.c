@@ -36,6 +36,7 @@ static int drawn_screen = -1;   /* màn hình đang hiển thị; khác screen -
 /* Giá trị đã vẽ lần trước. -999 = chưa vẽ, buộc vẽ lại */
 static int last_soil, last_temp, last_hum, last_light, last_run;
 static int last_pump, last_fan, last_lamp;
+static int last_soil_on, last_fan_on;   /* ngưỡng đổi (lệnh UART) thì màu số cũng phải vẽ lại */
 static int last_item, last_value, last_field, last_clock;
 
 /* ===================== Hàm vẽ dùng chung ===================== */
@@ -215,6 +216,9 @@ static void draw_main(bool first)
         else         draw_pill(246, 7, 66, 21, "STOP", WHITE, C_STOP, 2);
     }
 
+    if (st->soil_on != last_soil_on) { last_soil_on = st->soil_on;  last_soil = -999; }
+    if (st->fan_on  != last_fan_on)  { last_fan_on  = st->fan_on;   last_temp = -999; }
+
     /* Thẻ độ ẩm đất */
     int v = st->have_data ? st->soil : -1;
     if (v != last_soil) {
@@ -235,7 +239,7 @@ static void draw_main(bool first)
         else if (v == -2) { card_value(1, "LOI CB", C_STOP, 2); card_bar(1, 0, 50, C_TEMP); }
         else {
             sprintf(s, "%d", st->temp);
-            card_value(1, s, st->temp >= st->fan_on ? C_TEMP : WHITE, 3);
+            card_value(1, s, st->temp > st->fan_on ? C_TEMP : WHITE, 3);
             int x = card_x[1] + 48 + (int)strlen(s) * 18;
             draw_degree(x + 5, card_y[1] + 25, MUTED, CARD);
             gfx_text(gfx, x + 11, card_y[1] + 21, "C", MUTED, CARD, 3);
