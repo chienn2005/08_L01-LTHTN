@@ -11,7 +11,7 @@
 typedef struct {
     /* ----- Cài đặt (chỉnh bằng phím) ----- */
     int soil_on;        /* %  : bơm bật khi độ ẩm đất < ngưỡng */
-    int fan_on;         /* °C : quạt bật khi nhiệt độ >= ngưỡng */
+    int fan_on;         /* °C : quạt bật khi nhiệt độ > ngưỡng */
     int water_s;        /* s  : thời gian tưới tối đa mỗi lần */
     /* ----- Số liệu cảm biến ----- */
     int  soil;          /* độ ẩm đất (%) */

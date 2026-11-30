@@ -9,6 +9,7 @@
 #include "hw390.h"
 #include "lm393.h"
 #include "dht11.h"
+#include "scheduler.h"
 
 /* bStatus mirrors the reset level CubeMX sets in MX_GPIO_Init: relays Low, sensor data High (released). */
 static do_t relay_pin[BSP_RELAY_COUNT] = {
@@ -53,6 +54,13 @@ void bsp_init(void)
 bool bsp_button_pressed(bsp_button_t id)
 {
     return id < BSP_BTN_COUNT && di_read(&button[id]) == BOARD_BTN_ACTIVE_LEVEL;
+}
+
+/* HAL dùng chung SysTick: HAL_Delay và timeout chỉ đúng khi ui32TicksPerSecond = 1000 */
+void SchedulerPortSysTickStart(uint32_t ui32TicksPerSecond)
+{
+    SysTick_Config(SystemCoreClock / ui32TicksPerSecond);
+    NVIC_SetPriority(SysTick_IRQn, TICK_INT_PRIORITY);    /* SysTick_Config hạ ưu tiên, trả lại mức của HAL */
 }
 
 /* shortcut: counts DWT cycles, wraps if not called for 25 s; use the RTOS tick once FreeRTOS is in */
