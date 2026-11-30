@@ -1,0 +1,369 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" pages="2">
+  <diagram id="power-block-diagram" name="Power Block Diagram">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1280" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;fontColor=#1A1A1A;" value="SMART GARDEN CONTROLLER &amp; DATALOGGER - POWER BLOCK DIAGRAM" vertex="1">
+          <mxGeometry height="30" width="620" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="p_in" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=13;" value="5V DC Input" vertex="1">
+          <mxGeometry height="130" width="170" x="134" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p_ldo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=13;" value="5V-&amp;gt;3.3V LDO&lt;br&gt;LM1117MP-3.3" vertex="1">
+          <mxGeometry height="130" width="170" x="500" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p_swd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;dashed=1;fontSize=11;fontColor=#333333;" value="ST-LINK V2&lt;br&gt;VBUS_5V&lt;br&gt;VBUS_3.3V" vertex="1">
+          <mxGeometry height="65" width="160" x="335" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p_bat" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="RTC Backup Battery&lt;br&gt;CR1220 3V" vertex="1">
+          <mxGeometry height="80" width="170" x="500" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_1" edge="1" parent="1" source="p_in" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="p_ldo" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="377.39" y="224.39" as="sourcePoint" />
+            <mxPoint x="542" y="225.00000000000006" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pl_1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#FF0000;" value="5V@2A" vertex="1">
+          <mxGeometry height="25" width="100" x="304" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_5v_branch" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="415" y="365" />
+            </Array>
+            <mxPoint x="415" y="225" as="sourcePoint" />
+            <mxPoint x="455" y="365" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_loads_5v" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#000000;spacingLeft=4;" value="3x Relay 5V&lt;br&gt;3x Opto PC817&lt;br&gt;Soil Moisture Sensor&lt;br&gt;UART Header" vertex="1">
+          <mxGeometry height="100" width="210" x="460" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_3" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="670" y="225" as="sourcePoint" />
+            <mxPoint x="900" y="225" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pl_3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#FF0000;" value="3.3V@0.8A" vertex="1">
+          <mxGeometry height="25" width="150" x="636" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_3v3_branch" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="365" />
+            </Array>
+            <mxPoint x="760" y="225" as="sourcePoint" />
+            <mxPoint x="800" y="365" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_loads_3v3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#000000;spacingLeft=4;" value="MCU STM32F407VET6&lt;br&gt;TFT LCD 3.2&quot; ILI9341&lt;br&gt;MicroSD Card&lt;br&gt;DHT11 Sensor&lt;br&gt;Light Sensor LM393&lt;br&gt;Buttons &amp;amp; LED PWR" vertex="1">
+          <mxGeometry height="140" width="220" x="805" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_swd5" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#666666;dashed=1;endSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="415" y="120" as="sourcePoint" />
+            <mxPoint x="415" y="225" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe_swd3" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#666666;dashed=1;endSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="88" />
+            </Array>
+            <mxPoint x="495" y="88" as="sourcePoint" />
+            <mxPoint x="760" y="225" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pl_swd3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#666666;" value="3.3V@0.2A" vertex="1">
+          <mxGeometry height="20" width="120" x="575" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_bat" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="670" y="500" as="sourcePoint" />
+            <mxPoint x="800" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pl_bat" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#FF0000;" value="3.0V (VBAT)" vertex="1">
+          <mxGeometry height="22" width="90" x="685" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="p_vbat_load" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#000000;spacingLeft=4;" value="STM32F407 RTC" vertex="1">
+          <mxGeometry height="30" width="210" x="805" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="JslDU4bskK807Hwa-3Zc-1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#666666;" value="5V@0.5A" vertex="1">
+          <mxGeometry height="20" width="120" x="386" y="130" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="system-block-diagram" name="System Block Diagram">
+    <mxGraphModel dx="1522" dy="892" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;fontColor=#1A1A1A;" value="SMART GARDEN CONTROLLER &amp; DATALOGGER - SYSTEM BLOCK DIAGRAM" vertex="1">
+          <mxGeometry height="28" width="640" x="30" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="h_left" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=13;" value="Headers &amp;amp;&lt;br&gt;Terminals&lt;br&gt;(Input)" vertex="1">
+          <mxGeometry height="725" width="110" x="30" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mcu_pwr_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#FF0000;" value="3.3V/0.24A" vertex="1">
+          <mxGeometry height="24" width="90" x="525" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mcu" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=14;fontStyle=0;" value="MCU&#xa;STM32F407VET6" vertex="1">
+          <mxGeometry height="725" width="220" x="525" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="h_right" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=13;" value="Headers &amp;amp;&lt;br&gt;Terminals&lt;br&gt;(Output)" vertex="1">
+          <mxGeometry height="630" width="115" x="1390" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="in1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="DHT11&lt;br&gt;Temp &amp;amp; Humidity" vertex="1">
+          <mxGeometry height="95" width="145" x="225" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="in1_l" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="108" as="sourcePoint" />
+            <mxPoint x="225" y="108" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in1_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="205" x="345" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="in1_r" edge="1" parent="1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;startSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="100" as="sourcePoint" />
+            <mxPoint x="525" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in1_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;" value="Digital (Single-Wire)" vertex="1">
+          <mxGeometry height="20" width="125" x="385" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="in1_v" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="3.3V" vertex="1">
+          <mxGeometry height="20" width="185" x="355" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="in2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Soil Moisture&lt;br&gt;Sensor" vertex="1">
+          <mxGeometry height="95" width="145" x="225" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="in2_lbox" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="135" x="115" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="in2_l" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="225" as="sourcePoint" />
+            <mxPoint x="225" y="225" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in2_lv" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;" value="5V" vertex="1">
+          <mxGeometry height="20" width="115" x="125" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="in2_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="200" x="350" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="in2_r" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="225" as="sourcePoint" />
+            <mxPoint x="525" y="225" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in2_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;" value="Analog" vertex="1">
+          <mxGeometry height="20" width="125" x="385" y="203" as="geometry" />
+        </mxCell>
+        <mxCell id="in2_v" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="3.3V" vertex="1">
+          <mxGeometry height="20" width="185" x="355" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="in3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Light Sensor&lt;br&gt;LM393" vertex="1">
+          <mxGeometry height="95" width="145" x="225" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="in3_l" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="358" as="sourcePoint" />
+            <mxPoint x="225" y="358" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in3_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="200" x="350" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="in3_r" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="350" as="sourcePoint" />
+            <mxPoint x="525" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in3_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;" value="Digital / Analog" vertex="1">
+          <mxGeometry height="20" width="125" x="385" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="in3_v" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="3.3V" vertex="1">
+          <mxGeometry height="20" width="185" x="355" y="364" as="geometry" />
+        </mxCell>
+        <mxCell id="in4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="User Buttons&lt;br&gt;UP, DOWN, SET, NEXT&lt;br&gt;NRST" vertex="1">
+          <mxGeometry height="95" width="145" x="225" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="in4_l" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="483" as="sourcePoint" />
+            <mxPoint x="225" y="483" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in4_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="200" x="350" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="in4_r" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="475" as="sourcePoint" />
+            <mxPoint x="525" y="475" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in4_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;" value="Digital" vertex="1">
+          <mxGeometry height="20" width="125" x="385" y="453" as="geometry" />
+        </mxCell>
+        <mxCell id="in4_v" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="3.3V" vertex="1">
+          <mxGeometry height="20" width="185" x="355" y="489" as="geometry" />
+        </mxCell>
+        <mxCell id="in5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="ST-LINK V2" vertex="1">
+          <mxGeometry height="95" width="145" x="225" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="in5_l" edge="1" parent="1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;startSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="608" as="sourcePoint" />
+            <mxPoint x="225" y="608" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in5_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="200" x="350" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="in5_r" edge="1" parent="1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;startSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="600" as="sourcePoint" />
+            <mxPoint x="525" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in5_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;" value="SWD (CLK, DIO, NRST)" vertex="1">
+          <mxGeometry height="20" width="129" x="383" y="578" as="geometry" />
+        </mxCell>
+        <mxCell id="in5_v" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="3.3V" vertex="1">
+          <mxGeometry height="20" width="185" x="355" y="614" as="geometry" />
+        </mxCell>
+        <mxCell id="in6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;RTC Backup Battery&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="145" x="225" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="in6_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="200" x="350" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="in6_r" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="725" as="sourcePoint" />
+            <mxPoint x="525" y="725" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="in6_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;" value="VBAT" vertex="1">
+          <mxGeometry height="20" width="125" x="385" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="in6_v" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="3.0V / 3.3V" vertex="1">
+          <mxGeometry height="20" width="185" x="355" y="739" as="geometry" />
+        </mxCell>
+        <mxCell id="out1_e1" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="745" y="105" as="sourcePoint" />
+            <mxPoint x="890" y="105" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="out1_lbl1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;" value="3x Digital" vertex="1">
+          <mxGeometry height="20" width="115" x="760" y="83" as="geometry" />
+        </mxCell>
+        <mxCell id="out1a" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="3x Opto" vertex="1">
+          <mxGeometry height="115" width="150" x="890" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="out1_e2" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="105" as="sourcePoint" />
+            <mxPoint x="1170" y="105" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="out1b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="3x Relay 5V&lt;br&gt;WaterPump&lt;br&gt;Fan&lt;br&gt;Light" vertex="1">
+          <mxGeometry height="115" width="145" x="1170" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="out1_e3" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1315" y="118" as="sourcePoint" />
+            <mxPoint x="1390" y="118" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="out2_e1" edge="1" parent="1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;startSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="745" y="275" as="sourcePoint" />
+            <mxPoint x="890" y="275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="out2_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;" value="SPI" vertex="1">
+          <mxGeometry height="20" width="115" x="760" y="253" as="geometry" />
+        </mxCell>
+        <mxCell id="out2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="TFT LCD 3.2&quot;&lt;br&gt;ILI9341" vertex="1">
+          <mxGeometry height="115" width="150" x="890" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="out3_e1" edge="1" parent="1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;startSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="745" y="445" as="sourcePoint" />
+            <mxPoint x="890" y="445" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="out3_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;" value="SDIO 4-bit" vertex="1">
+          <mxGeometry height="20" width="115" x="760" y="423" as="geometry" />
+        </mxCell>
+        <mxCell id="out3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="MicroSD Card&lt;br&gt;Datalogger" vertex="1">
+          <mxGeometry height="115" width="150" x="890" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="out4_e1" edge="1" parent="1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=4;startSize=4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="745" y="615" as="sourcePoint" />
+            <mxPoint x="890" y="615" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="out4_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;" value="USART1 (TX/RX)" vertex="1">
+          <mxGeometry height="20" width="115" x="760" y="593" as="geometry" />
+        </mxCell>
+        <mxCell id="out4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="UART Interface" vertex="1">
+          <mxGeometry height="115" width="150" x="890" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="out4_e2" edge="1" parent="1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#000000;endSize=5;startSize=5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="628" as="sourcePoint" />
+            <mxPoint x="1390" y="628" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="out4_elbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;" value="UART + 5V Power" vertex="1">
+          <mxGeometry height="22" width="130" x="1150" y="604" as="geometry" />
+        </mxCell>
+        <mxCell id="out1_v1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="3.3V" vertex="1">
+          <mxGeometry height="20" width="175" x="730" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="out1_box1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="195" x="720" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="out1_v2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;" value="5V" vertex="1">
+          <mxGeometry height="20" width="160" x="1025" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="out1_box2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="180" x="1015" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="out2_v" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="3.3V" vertex="1">
+          <mxGeometry height="20" width="175" x="730" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="out2_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="195" x="720" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="out3_v" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="3.3V" vertex="1">
+          <mxGeometry height="20" width="175" x="730" y="459" as="geometry" />
+        </mxCell>
+        <mxCell id="out3_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="195" x="720" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="out4_v" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="3.3V" vertex="1">
+          <mxGeometry height="20" width="175" x="730" y="629" as="geometry" />
+        </mxCell>
+        <mxCell id="out4_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=2 2;" value="" vertex="1">
+          <mxGeometry height="68" width="195" x="720" y="590" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
